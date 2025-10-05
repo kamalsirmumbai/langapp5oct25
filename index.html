@@ -1,0 +1,68 @@
+<html>
+	<head>
+		<title> Language You Know App </title>
+		<style>
+			* { font-size: 40px; 	text-align:center; 		margin:auto; 	}
+			body { background-color: lightseagreen; 	color:white;}
+			.fc { border:solid; 	width:50%;	padding:2%;	border-radius:30px;}
+		</style>
+	</head>
+	<body>
+		<br/>
+		<h1> Language You Know App </h1>
+		<br/>
+		<div class="fc">
+		<form onsubmit="show()">
+			<label> Name </label>
+			<br/>
+			<input type="text"		id="name"			placeholder="Enter Your Name" />
+			<br/><br/>
+			<label> Select One </label>
+			<br/>
+			<input type="checkbox"		id="py"	/> Python
+			<input type="checkbox"		id="ja"	/> Java
+			<input type="checkbox"		id="js"	/> JavaScript
+			<br/><br/>
+			<input type="submit" />
+		</form>
+		</div>
+			<h2 id="msg" />
+
+		<script>
+			function show()
+			{
+				event.preventDefault();
+
+				let name = document.getElementById("name");
+				let py = document.getElementById("py");
+				let ja = document.getElementById("ja");
+				let js = document.getElementById("js");
+				let msg = document.getElementById("msg");
+
+				if (name.value === "")
+				{
+					alert("name cannot be empty");
+					msg.innerHTML = "";
+					name.focus();
+					return;
+				}
+
+				let language = "";
+				if (py.checked)
+					language = language + " Python ";
+				if (ja.checked)
+					language = language + " Java ";
+				if (js.checked)
+					language = language + " JavaScript ";
+
+				let ans = "Name = " + name.value + " Language = " + language;
+				msg.innerHTML= ans;
+			}
+		</script>
+	</body>
+</html>
+
+
+
+
+
